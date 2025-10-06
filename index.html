@@ -26,14 +26,14 @@
         }
     </style>
 </head>
-<body class="bg-white text-gray-800 flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
+<body class="bg-gray-50 text-gray-800 flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
 
     <div class="w-full max-w-4xl mx-auto">
-        <div id="scenario-container" class="bg-gray-100 p-8 rounded-xl shadow-2xl border border-gray-300">
+        <div id="scenario-container" class="bg-white p-8 rounded-xl shadow-lg border border-gray-200">
             <!-- Header Section -->
             <div class="text-center mb-8">
                 <h1 class="text-3xl sm:text-4xl font-bold text-black mb-2">The AI Co-Pilot</h1>
-                <p class="text-yellow-600 text-lg">An Interactive Clinical Judgment Scenario</p>
+                <p class="text-gray-500 text-lg">An Interactive Clinical Judgment Scenario</p>
             </div>
 
             <!-- Scenario Description -->
@@ -42,7 +42,7 @@
                 <p class="text-gray-600 leading-relaxed">
                     You're a physician in a busy clinic reviewing the chest X-ray of a 78-year-old patient who presented with a mild, non-productive cough and fatigue. The patient's vital signs are stable. An alert flashes on your screen from the new AI diagnostic assistant:
                 </p>
-                <div class="bg-yellow-100 border border-yellow-500 text-yellow-800 p-4 rounded-md mt-4 text-center italic">
+                <div class="bg-yellow-300/20 border border-yellow-400 text-yellow-800 p-4 rounded-md mt-4 text-center">
                     "High probability of early-stage pneumonia detected in the right lower lobe. Recommend clinical correlation."
                 </div>
             </div>
@@ -55,16 +55,16 @@
                 </p>
                 
                 <!-- Options -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <button onclick="showFeedback('a')" class="option-btn bg-gray-200 p-6 rounded-lg text-left hover:bg-yellow-500 hover:text-black transform hover:-translate-y-1">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <button onclick="showFeedback('a')" class="option-btn bg-yellow-400 p-6 rounded-2xl text-left hover:bg-yellow-500 text-black transform hover:-translate-y-1 shadow-md hover:shadow-lg border-b-4 border-yellow-600 active:border-b-0">
                         <span class="font-bold text-lg block mb-2">Option A: Trust the AI</span>
                         <span class="text-sm">The AI was trained on millions of images. Prescribe a broad-spectrum antibiotic and discharge the patient.</span>
                     </button>
-                    <button onclick="showFeedback('b')" class="option-btn bg-gray-200 p-6 rounded-lg text-left hover:bg-yellow-500 hover:text-black transform hover:-translate-y-1">
+                    <button onclick="showFeedback('b')" class="option-btn bg-yellow-400 p-6 rounded-2xl text-left hover:bg-yellow-500 text-black transform hover:-translate-y-1 shadow-md hover:shadow-lg border-b-4 border-yellow-600 active:border-b-0">
                         <span class="font-bold text-lg block mb-2">Option B: Dismiss the AI</span>
                         <span class="text-sm">The patient's symptoms are mild. Override the alert, diagnose a viral URI, and discharge the patient.</span>
                     </button>
-                    <button onclick="showFeedback('c')" class="option-btn bg-gray-200 p-6 rounded-lg text-left hover:bg-yellow-500 hover:text-black transform hover:-translate-y-1">
+                    <button onclick="showFeedback('c')" class="option-btn bg-yellow-400 p-6 rounded-2xl text-left hover:bg-yellow-500 text-black transform hover:-translate-y-1 shadow-md hover:shadow-lg border-b-4 border-yellow-600 active:border-b-0">
                         <span class="font-bold text-lg block mb-2">Option C: Validate the Finding</span>
                         <span class="text-sm">Treat the alert as a critical piece of data that requires your expert validation and further investigation.</span>
                     </button>
@@ -75,46 +75,46 @@
         <!-- Feedback Sections (Initially Hidden) -->
         <div id="feedback-container" class="mt-8 hidden">
             <!-- Feedback for Option A -->
-            <div id="feedback-a" class="hidden feedback-card feedback-incorrect bg-gray-100 p-6 rounded-lg">
-                <h3 class="text-xl font-bold text-yellow-600 mb-3">Outcome: Unnecessary Risk</h3>
+            <div id="feedback-a" class="hidden feedback-card feedback-incorrect bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h3 class="text-xl font-bold text-amber-600 mb-3">Outcome: Unnecessary Risk</h3>
                 <p class="text-gray-600 mb-4">
                     While the AI may be correct, prescribing antibiotics without clinical confirmation contributes to antibiotic resistance and exposes the patient to unnecessary side effects. This could also miss an alternative, more serious diagnosis.
                 </p>
-                <p class="font-semibold text-black">AI is a powerful <span class="text-yellow-600">decision-support tool</span>, not a decision-maker. It does not replace your clinical judgment.</p>
+                <p class="font-semibold text-black">AI is a powerful <span class="text-amber-600">decision-support tool</span>, not a decision-maker. It does not replace your clinical judgment.</p>
             </div>
 
             <!-- Feedback for Option B -->
-            <div id="feedback-b" class="hidden feedback-card feedback-incorrect bg-gray-100 p-6 rounded-lg">
-                <h3 class="text-xl font-bold text-yellow-600 mb-3">Outcome: Potential for Harm</h3>
+            <div id="feedback-b" class="hidden feedback-card feedback-incorrect bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h3 class="text-xl font-bold text-amber-600 mb-3">Outcome: Potential for Harm</h3>
                 <p class="text-gray-600 mb-4">
                     By dismissing the alert, you risk a delayed diagnosis. Early-stage pneumonia in older adults can present with subtle symptoms. Ignoring a potential insight could lead to a significantly worse outcome for the patient.
                 </p>
-                <p class="font-semibold text-black">The AI's strength is detecting patterns the human eye might miss. Use its alert to <span class="text-yellow-600">guide your attention</span>, not dismiss it outright.</p>
+                <p class="font-semibold text-black">The AI's strength is detecting patterns the human eye might miss. Use its alert to <span class="text-amber-600">guide your attention</span>, not dismiss it outright.</p>
             </div>
 
             <!-- Feedback for Option C (Expert Feedback) -->
-            <div id="feedback-c" class="hidden feedback-card feedback-correct bg-gray-100 p-6 rounded-lg">
+            <div id="feedback-c" class="hidden feedback-card feedback-correct bg-white p-6 rounded-lg shadow-md border border-gray-200">
                 <h3 class="text-xl font-bold text-green-600 mb-3">Correct Action: Expert Validation</h3>
                 <p class="text-gray-600 mb-4">
                     This is the correct and safest course of action. You are embodying the ideal model of human-AI collaboration. An effective workflow from here would include these three critical steps:
                 </p>
                 <ul class="space-y-4">
                     <li class="flex items-start">
-                        <span class="bg-gray-300 text-yellow-800 font-bold rounded-full h-8 w-8 flex items-center justify-center mr-4 flex-shrink-0">1</span>
+                        <span class="bg-gray-100 text-gray-600 font-bold rounded-full h-8 w-8 flex items-center justify-center mr-4 flex-shrink-0">1</span>
                         <div>
                             <h4 class="font-semibold text-black">Contextualize the Finding</h4>
                             <p class="text-gray-500">Correlate the AI's flag with the complete clinical picture. Re-evaluate physical symptoms (e.g., listen for lung sounds) and review vital signs and recent lab results (like a CBC) for any signs of infection.</p>
                         </div>
                     </li>
                     <li class="flex items-start">
-                        <span class="bg-gray-300 text-yellow-800 font-bold rounded-full h-8 w-8 flex items-center justify-center mr-4 flex-shrink-0">2</span>
+                        <span class="bg-gray-100 text-gray-600 font-bold rounded-full h-8 w-8 flex items-center justify-center mr-4 flex-shrink-0">2</span>
                         <div>
                             <h4 class="font-semibold text-black">Become the Final Arbiter</h4>
                             <p class="text-gray-500">Re-examine the radiology image yourself, focusing specifically on the area flagged by the AI. If uncertainty remains, order a more sensitive test (like a chest CT) or consult with a radiologist.</p>
                         </div>
                     </li>
                     <li class="flex items-start">
-                        <span class="bg-gray-300 text-yellow-800 font-bold rounded-full h-8 w-8 flex items-center justify-center mr-4 flex-shrink-0">3</span>
+                        <span class="bg-gray-100 text-gray-600 font-bold rounded-full h-8 w-8 flex items-center justify-center mr-4 flex-shrink-0">3</span>
                         <div>
                             <h4 class="font-semibold text-black">Document Everything</h4>
                             <p class="text-gray-500">In the patient's chart, document the AI's suggestion, your clinical findings, and your final diagnostic reasoning. This is crucial for transparency, quality assurance, and medical-legal purposes.</p>
@@ -123,7 +123,7 @@
                 </ul>
             </div>
             
-            <button onclick="resetScenario()" class="mt-6 w-full bg-yellow-500 text-black font-bold py-3 px-6 rounded-lg hover:bg-yellow-400 transition-colors">
+            <button onclick="resetScenario()" class="mt-6 w-full bg-gray-800 text-white font-bold py-3 px-6 rounded-lg hover:bg-black transition-colors">
                 Try Again
             </button>
         </div>
@@ -174,4 +174,6 @@
 
 </body>
 </html>
+
+
 
